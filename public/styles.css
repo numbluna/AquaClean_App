@@ -1,0 +1,464 @@
+/* --- 1. RESET Y VARIABLES GLOBALES --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --bg-app: #F1F5F9;
+  --bg-sidebar: #0F172A;
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-success: #10B981;
+  --color-danger: #DC2626;
+  --color-warning: #F59E0B;
+
+  --text-main: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --border-color: #CBD5E1;
+  --bg-card: #FFFFFF;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* --- 2. PANTALLA DE LOGIN --- */
+.login-body { background-color: #F4F7FB; }
+.login-container { display: flex; width: 100%; height: 100%; }
+.login-branding { flex: 1; background-color: var(--bg-sidebar); display: flex; flex-direction: column; justify-content: center; align-items: center; color: #FFFFFF; }
+.login-logo-img { width: 140px; margin-bottom: 24px; border-radius: 50%; }
+.login-title { font-size: 42px; font-weight: 700; margin-bottom: 8px; }
+.login-subtitle { font-size: 16px; color: #94A3B8; }
+.login-form-section { flex: 1; display: flex; justify-content: center; align-items: center; background-color: #F4F7FB; }
+.login-card { background-color: #FFFFFF; padding: 48px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05); width: 100%; max-width: 420px; text-align: center; }
+.login-form-title { font-size: 24px; font-weight: 700; margin-bottom: 32px; }
+.login-input-group { margin-bottom: 16px; }
+.login-input { width: 100%; padding: 14px 16px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 15px; outline: none; transition: 0.2s; }
+.login-input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+.btn-login { width: 100%; padding: 14px; background-color: var(--color-primary); color: #FFFFFF; border: none; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 10px; margin-bottom: 24px; transition: 0.2s; }
+.btn-login:hover { background-color: var(--color-primary-hover); }
+.login-forgot-link { font-size: 13px; color: var(--text-muted); text-decoration: none; }
+
+/* --- 3. ESTRUCTURA BASE (SIDEBAR Y TOPBAR) --- */
+.sidebar { width: 220px; background-color: var(--bg-sidebar); color: #94A3B8; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 16px; flex-shrink: 0; }
+.brand { font-size: 18px; font-weight: 700; color: #FFFFFF; display: flex; align-items: center; gap: 8px; margin-bottom: 24px; }
+.nav-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.nav-item { padding: 10px 12px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #94A3B8; transition: 0.2s; }
+.nav-item:hover { background-color: #1E293B; color: #FFFFFF; }
+.nav-item.active { background-color: var(--color-primary); color: #FFFFFF; }
+.user-profile { border-top: 1px solid #1E293B; padding-top: 14px; font-size: 12px; }
+.user-name { color: #FFFFFF; font-weight: 600; }
+.role-badge { background-color: #1E293B; border: 1px solid #334155; color: #38BDF8; font-size: 11px; padding: 4px 8px; border-radius: 4px; font-weight: 700; text-transform: uppercase; margin-bottom: 14px; display: inline-block; }
+
+.main-wrapper { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.topbar { background-color: var(--bg-card); border-bottom: 1px solid #E2E8F0; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+.topbar h2 { font-size: 20px; font-weight: 600; color: var(--text-main); }
+.workspace { flex: 1; overflow-y: auto; padding: 20px 28px; }
+
+/* --- 4. COMPONENTES GLOBALES --- */
+.card { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+.card-header, .card-title { font-size: 15px; font-weight: 700; color: var(--text-main); border-bottom: 1px solid #E2E8F0; padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+.input-group, .input-row { margin-bottom: 14px; display: flex; gap: 10px; flex-direction: column; }
+.input-row { flex-direction: row; }
+.input-label { font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 6px; display: block; }
+.input-field, .select-field, input[type="text"], input[type="password"], input[type="number"], select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; outline: none; transition: 0.2s; background: #FFFFFF; }
+.input-field:focus, input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus { border-color: var(--color-primary); }
+
+.btn-submit, .btn-primary { background-color: var(--color-primary); color: #FFFFFF; border: none; padding: 12px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s; width: 100%; }
+.btn-submit:hover, .btn-primary:hover { background-color: var(--color-primary-hover); }
+.btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-secondary { background: #F8FAFC; border: 1px solid var(--border-color); padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 12px; cursor: pointer; color: var(--text-secondary); transition: 0.15s; }
+.btn-secondary:hover { background: #F1F5F9; }
+.btn-danger { background-color: #FEF2F2; color: var(--color-danger); border: 1px dashed #FCA5A5; padding: 8px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+/* Pestañas segmentadas y botones de método de pago */
+.segment-group { display: flex; background: #F1F5F9; padding: 3px; border-radius: 6px; }
+.btn-segment { flex: 1; text-align: center; padding: 8px; font-size: 12px; font-weight: 600; border-radius: 4px; cursor: pointer; color: #64748B; background: transparent; border: none; transition: 0.15s; }
+.btn-segment.active { background: #FFFFFF; color: var(--color-primary); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
+.btn-pago { text-align: center; }
+.btn-pago.active { border-color: var(--color-primary); background: #EFF6FF; color: var(--color-primary); }
+
+/* --- 5. TABLERO KANBAN --- */
+.kanban-board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 16px 20px; height: calc(100vh - 65px); overflow-y: auto; overflow-x: hidden; }
+.kanban-column { background-color: #E2E8F0; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; min-height: 200px; min-width: 0; }
+.kanban-header { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 10px; }
+.badge-count { background: var(--border-color); color: #475569; padding: 2px 8px; border-radius: 12px; font-size: 11px; }
+.kanban-card { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); transition: 0.1s; cursor: grab; }
+.kanban-card:active { cursor: grabbing; transform: scale(0.98); }
+.kanban-card.locked { cursor: not-allowed; opacity: 0.65; background-color: #F8FAFC; }
+.ticket-link { font-size: 13px; font-weight: 800; color: var(--color-primary); text-decoration: none; }
+.ticket-link:hover { text-decoration: underline; }
+.tag { padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+.tag-urgente { background: #FEE2E2; color: var(--color-danger); }
+.tag-hoy { background: #FEF3C7; color: #B45309; }
+.tag-normal { background: #F1F5F9; color: #475569; }
+
+/* --- 6. ETIQUETAS DE ESTADO --- */
+.status-badge { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.badge-recibido { background-color: #E2E8F0; color: #334155; }
+.badge-proceso { background-color: #DBEAFE; color: #1E40AF; }
+.badge-listo { background-color: #D1FAE5; color: #065F46; }
+.badge-entregado { background-color: #F1F5F9; color: #475569; border: 1px solid var(--border-color); }
+
+/* --- 7. TABLAS DE DATOS --- */
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th { text-align: left; color: var(--text-muted); font-weight: 600; padding-bottom: 12px; border-bottom: 1px solid #E2E8F0; }
+.data-table td { padding: 12px 0; border-bottom: 1px solid #F1F5F9; color: var(--text-secondary); }
+.data-table tr:last-child td { border-bottom: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.3s ease; }
+
+/* --- 8. CAJA Y FINANZAS --- */
+.kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 20px; }
+.kpi-card { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; justify-content: center; }
+.kpi-title { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+.kpi-amount { font-size: 28px; font-weight: 800; }
+.text-green { color: var(--color-success); }
+.text-red { color: var(--color-danger); }
+.text-blue { color: var(--color-primary); }
+.details-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+.payment-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #F1F5F9; }
+.payment-row:last-child { border-bottom: none; }
+.pay-method { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+.pay-icon { width: 32px; height: 32px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.pay-amount { font-size: 15px; font-weight: 700; color: var(--text-main); }
+.alert-box { background-color: #EFF6FF; border: 1px solid #BFDBFE; padding: 14px; border-radius: 6px; margin-bottom: 20px; }
+.alert-title { font-size: 12px; font-weight: 700; color: #1E40AF; text-transform: uppercase; margin-bottom: 4px; }
+.alert-text { font-size: 13px; color: #1E3A8A; }
+
+/* --- 9. ADMINISTRADOR Y TARIFAS --- */
+.price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px dashed #F1F5F9; }
+.price-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.service-info { display: flex; flex-direction: column; gap: 4px; }
+.service-name { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+.service-desc { font-size: 11px; color: var(--text-muted); }
+.user-list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #F1F5F9; }
+.user-info-name { font-size: 13px; font-weight: 700; color: var(--text-main); }
+.user-info-role { font-size: 11px; color: var(--text-muted); }
+.status-dot { height: 8px; width: 8px; background-color: var(--color-success); border-radius: 50%; display: inline-block; margin-right: 6px; }
+.status-active { background-color: #D1FAE5; color: #065F46; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+.status-inactive { background-color: #F1F5F9; color: #64748B; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+
+.topbar-actions { display: flex; gap: 10px; align-items: center; }
+.search-mini { display: flex; align-items: center; border: 1px solid var(--border-color); border-radius: 6px; background: #F8FAFC; padding: 0 8px; height: 32px; transition: border-color 0.2s; }
+.search-mini:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+.search-mini input { border: none; background: transparent; outline: none; font-size: 12px; width: 180px; color: var(--text-main); }
+.btn-lupa { background: none; border: none; cursor: pointer; font-size: 14px; margin-right: 4px; padding: 2px; transition: transform 0.2s; }
+.btn-lupa:hover { transform: scale(1.1); }
+
+/* --- 10. VENTANA DE TICKET IMPRIMIBLE (80mm) --- */
+.ticket-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.ticket-modal-window {
+  background: #FFFFFF;
+  border-radius: 10px;
+  width: 340px;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  padding: 20px;
+  animation: fadeIn 0.25s ease;
+}
+
+.ticket-paper {
+  font-family: "Courier New", Courier, monospace;
+  color: #0F172A;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.ticket-header {
+  text-align: center;
+  border-bottom: 1px dashed #64748B;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+.ticket-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 6px;
+}
+
+.ticket-company {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.ticket-subinfo {
+  font-size: 11px;
+  color: #475569;
+}
+
+.ticket-section {
+  border-bottom: 1px dashed #64748B;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.ticket-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 800;
+  margin-top: 6px;
+}
+
+.ticket-footer {
+  text-align: center;
+  font-size: 10px;
+  color: #475569;
+  margin-top: 10px;
+}
+
+.ticket-modal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* Reglas de impresión: separa el ticket modal (80mm) del reporte de Caja */
+@media print {
+  body {
+    display: block;
+    height: auto;
+    overflow: visible;
+    background: #FFFFFF;
+  }
+
+  .sidebar,
+  .ticket-modal-actions,
+  #btn-registrar-gasto,
+  #btn-cerrar-turno {
+    display: none !important;
+  }
+
+  .main-wrapper,
+  .workspace {
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  /* Oculta el contenido principal SOLO cuando el modal del ticket está abierto */
+  body:has(.ticket-modal-overlay[style*="flex"]) .main-wrapper {
+    display: none !important;
+  }
+
+  .ticket-modal-overlay {
+    position: static;
+    background: transparent;
+    padding: 0;
+    display: block;
+  }
+
+  .ticket-modal-window {
+    box-shadow: none;
+    width: 80mm;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+
+
+/* --- 11. SCROLL INTERNO EN KANBAN Y LISTA DE RESULTADOS DE TICKETS --- */
+.kanban-board {
+  align-items: stretch;
+  height: calc(100vh - 150px);
+  min-height: 460px;
+}
+
+.kanban-column {
+  height: 100%;
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 8px;
+}
+
+.kanban-column::-webkit-scrollbar,
+.lista-resultados-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.kanban-column::-webkit-scrollbar-track,
+.lista-resultados-scroll::-webkit-scrollbar-track {
+  background: #E2E8F0;
+  border-radius: 999px;
+}
+
+.kanban-column::-webkit-scrollbar-thumb,
+.lista-resultados-scroll::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 999px;
+}
+
+.kanban-column::-webkit-scrollbar-thumb:hover,
+.lista-resultados-scroll::-webkit-scrollbar-thumb:hover {
+  background: #64748B;
+}
+
+.lista-resultados-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+/* Muestra hasta 2 tickets sin scroll; a partir de 3 activa barra deslizadora */
+.lista-resultados-scroll {
+  max-height: 132px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.resultado-ticket-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  background: #F8FAFC;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.resultado-ticket-item:hover,
+.resultado-ticket-item.active {
+  border-color: #2563EB;
+  background: #EFF6FF;
+}
+
+/* --- 12. PANEL ADMIN: FILTROS, SCROLLS Y TICKETS ANULADOS --- */
+.filtros-auditoria {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr)) auto;
+  gap: 10px;
+  align-items: end;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.filtros-auditoria .input-group {
+  margin-bottom: 0;
+}
+
+.filtros-auditoria .input-label {
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.filtros-auditoria .input-field,
+.filtros-auditoria .select-field {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+/* Scroll en Últimos Tickets Procesados */
+.tabla-auditoria-scroll {
+  max-height: 360px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+}
+
+.tabla-auditoria-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-auditoria-scroll thead th {
+  position: sticky;
+  top: 0;
+  background: #F8FAFC;
+  z-index: 2;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+/* Scroll en Operarios Activos cuando supera 3 usuarios */
+#lista-operarios-activos {
+  max-height: 174px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Scroll en Tickets Anulados cuando supera 3 tickets */
+.anulados-scroll {
+  max-height: 245px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+}
+
+.anulado-item {
+  border: 1px solid #FECACA;
+  background: #FEF2F2;
+  border-left: 4px solid #DC2626;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.tabla-auditoria-scroll::-webkit-scrollbar,
+#lista-operarios-activos::-webkit-scrollbar,
+.anulados-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tabla-auditoria-scroll::-webkit-scrollbar-track,
+#lista-operarios-activos::-webkit-scrollbar-track,
+.anulados-scroll::-webkit-scrollbar-track {
+  background: #E2E8F0;
+  border-radius: 999px;
+}
+
+.tabla-auditoria-scroll::-webkit-scrollbar-thumb,
+#lista-operarios-activos::-webkit-scrollbar-thumb,
+.anulados-scroll::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 999px;
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaClean OS - Buscar Ticket</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div>
+      <div class="brand">🧺 AquaClean OS</div>
+      <nav class="nav-list">
+        <a href="nueva_orden.html" class="nav-item">➕ Nueva Orden</a>
+        <a href="control_pedidos.html" class="nav-item">📋 Seguimiento de Planta</a>
+        <a href="buscar_ticket.html" class="nav-item active">🔍 Buscar Ticket</a>
+        <a href="caja.html" class="nav-item">💵 Caja de Turno</a>
+      </nav>
+    </div>
+    <div class="user-profile">
+      <div class="user-name">Carlos Medina</div>
+      <div>Operario • Turno Mañana</div>
+    </div>
+  </aside>
+
+  <main class="main-wrapper">
+    <div class="topbar">
+      <h2>Búsqueda y Gestión de Tickets</h2>
+    </div>
+
+    <div class="workspace">
+      <div class="card" style="margin-bottom: 20px; padding: 20px;">
+        <div class="input-row" style="margin-bottom: 0;">
+          <div class="input-group" style="flex: 1; flex-direction: row; align-items: center; border: 1px solid var(--border-color); border-radius: 6px; padding: 0 14px; background: #F8FAFC; margin-bottom: 0;">
+            <span style="font-size: 16px;">🔍</span>
+            <input type="text" id="input-busqueda" placeholder="Buscar por código (#TK-...), DNI o nombre del cliente..." style="border: none; background: transparent; flex: 1; padding: 14px; box-shadow: none;">
+          </div>
+          <button type="button" class="btn-submit" id="btn-buscar-ticket" style="width: auto; padding: 0 24px;">Buscar Registro</button>
+        </div>
+      </div>
+
+      <div id="contenedor-lista-tickets" class="lista-resultados-card" style="display: none;"></div>
+
+      <div class="details-grid fade-in" id="panel-resultados" style="display: none;">
+        <div class="card" style="margin-bottom: 0;">
+          <div class="card-header">
+            <div id="ui-ticket-id" style="font-size: 18px; font-weight: 800;">Ticket #TK-0000</div>
+            <div class="status-badge" id="ui-badge">ESTADO</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+            <div><div class="input-label">Cliente</div><div style="font-weight: 500;" id="ui-cliente">-</div></div>
+            <div><div class="input-label">Documento / DNI</div><div style="font-weight: 500;" id="ui-documento">-</div></div>
+            <div><div class="input-label">Teléfono</div><div style="font-weight: 500;" id="ui-telf">-</div></div>
+            <div><div class="input-label">Fecha de Recepción</div><div style="font-weight: 500;" id="ui-fecha">-</div></div>
+            <div style="grid-column: 1 / -1;"><div class="input-label">Observaciones</div><div style="font-weight: 500; color: #64748B;" id="ui-obs">-</div></div>
+          </div>
+
+          <div class="input-label" style="margin-bottom: 8px;">Detalle de Prendas</div>
+          <div id="ui-lista-servicios" style="border: 1px solid #E2E8F0; border-radius: 6px; overflow: hidden;"></div>
+        </div>
+
+        <div class="card" style="background-color: #F8FAFC; display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 0;">
+          <div>
+            <div class="input-label" style="font-size: 13px; margin-bottom: 16px;">Liquidación Final</div>
+
+            <div style="display: flex; justify-content: space-between; font-size: 14px; color: #475569; margin-bottom: 10px;">
+              <span>Costo Total</span><span id="ui-total">S/ 0.00</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 14px; color: #059669; font-weight: 600; margin-bottom: 14px;">
+              <span>Anticipo Pagado</span><span id="ui-anticipo">- S/ 0.00</span>
+            </div>
+
+            <div id="caja-saldo" style="background-color: #FEF3C7; border: 1px solid #FCD34D; color: #92400E; padding: 14px; border-radius: 6px; text-align: center; margin-bottom: 20px;">
+              <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">Saldo Pendiente</div>
+              <div style="font-size: 24px; font-weight: 800;" id="ui-saldo">S/ 0.00</div>
+            </div>
+
+            <div id="seccion-metodos-pago">
+              <div style="font-size: 12px; color: #64748B; text-align: center; margin-bottom: 14px;">
+                Seleccione método de pago para el saldo:
+              </div>
+              <div class="grupo-metodos-pago" id="metodos-pago-buscar" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px;">
+                <button type="button" class="btn-secondary btn-pago active">💵 Efectivo</button>
+                <button type="button" class="btn-secondary btn-pago">📱 Yape / Plin</button>
+                <button type="button" class="btn-secondary btn-pago">💳 Tarjeta POS</button>
+                <button type="button" class="btn-secondary btn-pago">🏦 Transf.</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-submit" id="btn-accion-final">📦 Acción</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

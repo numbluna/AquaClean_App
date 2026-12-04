@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaClean OS - Caja de Turno</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div>
+      <div class="brand">🧺 AquaClean OS</div>
+      <nav class="nav-list">
+        <a href="nueva_orden.html" class="nav-item">➕ Nueva Orden</a>
+        <a href="control_pedidos.html" class="nav-item">📋 Seguimiento de Planta</a>
+        <a href="buscar_ticket.html" class="nav-item">🔍 Buscar Ticket</a>
+        <a href="caja.html" class="nav-item active">💵 Caja de Turno</a>
+      </nav>
+    </div>
+    <div class="user-profile">
+      <div class="user-name">Carlos Medina</div>
+      <div>Operario • Turno Mañana</div>
+      <a href="admin.html" style="color: #38BDF8; font-size: 11px; text-decoration: none; margin-top: 8px; display: inline-block;">⚙️ Modo Admin</a>
+    </div>
+  </aside>
+
+  <main class="main-wrapper">
+    <div class="topbar">
+      <h2>Arqueo y Cierre de Caja</h2>
+      <div id="caja-fecha-hoy" style="background-color: #F1F5F9; border: 1px solid #CBD5E1; color: #475569; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;">📅 Hoy</div>
+    </div>
+
+    <div class="workspace">
+
+      <!-- KPIs GLOBALES -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-title">Total Ingresos</div>
+          <div class="kpi-amount text-green" id="kpi-ingresos">S/ 0.00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Egresos / Gastos</div>
+          <div class="kpi-amount text-red" id="kpi-egresos">- S/ 0.00</div>
+        </div>
+        <div class="kpi-card" style="background-color: #EFF6FF; border-color: #BFDBFE;">
+          <div class="kpi-title text-blue">Efectivo en Gaveta</div>
+          <div class="kpi-amount text-blue" id="kpi-gaveta">S/ 0.00</div>
+        </div>
+      </div>
+
+      <!-- DETALLE Y CIERRE -->
+      <div class="details-grid">
+
+        <div class="card" style="margin-bottom: 0;">
+          <div class="card-header">
+            <span>Desglose por Método de Pago</span>
+            <span id="caja-num-transacciones" style="font-size: 13px; color: #64748B; font-weight: 500;">0 transacciones</span>
+          </div>
+
+          <div class="payment-row">
+            <div class="pay-method"><div class="pay-icon">💵</div> Efectivo (Ventas)</div>
+            <div class="pay-amount" id="pago-efectivo">S/ 0.00</div>
+          </div>
+          <div class="payment-row">
+            <div class="pay-method"><div class="pay-icon">🪙</div> Saldo Inicial (Apertura)</div>
+            <div class="pay-amount" id="pago-apertura">S/ 0.00</div>
+          </div>
+          <div class="payment-row">
+            <div class="pay-method"><div class="pay-icon">📱</div> Yape / Plin</div>
+            <div class="pay-amount" id="pago-yape">S/ 0.00</div>
+          </div>
+          <div class="payment-row">
+            <div class="pay-method"><div class="pay-icon">💳</div> Tarjetas (POS)</div>
+            <div class="pay-amount" id="pago-tarjeta">S/ 0.00</div>
+          </div>
+          <div class="payment-row">
+            <div class="pay-method"><div class="pay-icon">🏦</div> Transferencias</div>
+            <div class="pay-amount" id="pago-transferencia">S/ 0.00</div>
+          </div>
+
+          <div style="border-top: 1px dashed #CBD5E1; margin-top: 10px; padding-top: 10px;">
+            <div class="payment-row" style="padding: 6px 0;">
+              <div class="pay-method" style="font-size: 13px;">🧾 Cobrado en Recepción (50% / 100%)</div>
+              <div class="pay-amount" id="pago-recepciones" style="font-size: 14px;">S/ 0.00</div>
+            </div>
+            <div class="payment-row" style="padding: 6px 0;">
+              <div class="pay-method" style="font-size: 13px;">📦 Cobrado en Entregas (Saldos)</div>
+              <div class="pay-amount" id="pago-entregas" style="font-size: 14px;">S/ 0.00</div>
+            </div>
+          </div>
+
+          <button type="button" id="btn-registrar-gasto" class="btn-danger" style="width: 100%; margin-top: 14px;">➕ Registrar Gasto / Retiro</button>
+        </div>
+
+        <div class="card" style="background-color: #F8FAFC; display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 0;">
+          <div>
+            <div class="alert-box">
+              <div class="alert-title">Instrucciones de Cierre</div>
+              <div class="alert-text">Cuente el dinero físico de la gaveta e ingrese el monto exacto para verificar si hay descuadre.</div>
+            </div>
+
+            <div class="input-group">
+              <label for="input-efectivo-contado" class="input-label">Efectivo Físico Contado (S/)</label>
+              <input type="number" id="input-efectivo-contado" class="input-field" placeholder="Ej. 215.00" value="0.00" min="0" step="0.10">
+            </div>
+
+            <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 10px;">
+              <span style="color: #64748B; font-weight: 600;">Efectivo del Sistema:</span>
+              <span id="efectivo-sistema" style="color: #0F172A; font-weight: 700;">S/ 0.00</span>
+            </div>
+
+            <div id="box-diferencia" style="display: flex; justify-content: space-between; font-size: 13px; background: #D1FAE5; color: #065F46; padding: 8px; border-radius: 4px; font-weight: 700;">
+              <span>Diferencia (Descuadre):</span>
+              <span id="valor-diferencia">S/ 0.00</span>
+            </div>
+          </div>
+
+          <button type="button" id="btn-cerrar-turno" class="btn-submit" style="margin-top: 14px; background-color: #0F172A;">🔒 CERRAR TURNO E IMPRIMIR</button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

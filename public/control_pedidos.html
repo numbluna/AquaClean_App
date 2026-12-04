@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaClean OS - Seguimiento de Planta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div>
+      <div class="brand">🧺 AquaClean OS</div>
+      <nav class="nav-list">
+        <a href="nueva_orden.html" class="nav-item">➕ Nueva Orden</a>
+        <a href="control_pedidos.html" class="nav-item active">📋 Seguimiento de Planta</a>
+        <a href="buscar_ticket.html" class="nav-item">🔍 Buscar Ticket</a>
+        <a href="caja.html" class="nav-item">💵 Caja de Turno</a>
+      </nav>
+    </div>
+    <div class="user-profile">
+      <div class="user-name">Carlos Medina</div>
+      <div>Operario • Turno Mañana</div>
+    </div>
+  </aside>
+
+  <main class="main-wrapper">
+    <div class="topbar">
+      <h2>Seguimiento de Planta</h2>
+      <div class="topbar-actions">
+        <div class="search-mini">
+          <button type="button" class="btn-lupa" id="btn-lupa-kanban" title="Buscar Ticket">🔍</button>
+          <input type="text" id="buscador-kanban" placeholder="Buscar por ticket, nombre o DNI...">
+        </div>
+        <select class="select-field" id="selector-filtro" style="width: auto; height: 32px; padding: 4px 10px;">
+          <option value="todos">Filtro: Todos</option>
+          <option value="urgente">🚨 Ver Urgentes</option>
+          <option value="hoy">📅 Ver para Hoy</option>
+          <option value="normal">⏳ Ver Normales</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="kanban-board">
+      <div class="kanban-column" id="col-recibido">
+        <div class="kanban-header"><span>📥 Recibido</span><span class="badge-count">0</span></div>
+      </div>
+
+      <div class="kanban-column" id="col-lavado">
+        <div class="kanban-header"><span>🫧 En Lavado</span><span class="badge-count">0</span></div>
+      </div>
+
+      <div class="kanban-column" id="col-secado">
+        <div class="kanban-header"><span>♨️ Sec. / Plan.</span><span class="badge-count">0</span></div>
+      </div>
+
+      <div class="kanban-column" id="col-listo">
+        <div class="kanban-header"><span>✅ Listo p/ Entr.</span><span class="badge-count">0</span></div>
+      </div>
+
+      <div class="kanban-column" id="col-entregado">
+        <div class="kanban-header"><span>📦 Entregados</span><span class="badge-count">0</span></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaClean OS - Panel de Administrador</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div>
+      <div class="brand">🧺 AquaClean OS</div>
+      <div class="role-badge">🛡️ Administrador</div>
+      <nav class="nav-list">
+        <a href="admin.html" class="nav-item active">📈 Auditoría Global</a>
+        <a href="tarifas.html" class="nav-item">🛠️ Gestión de Tarifas</a>
+        <a href="gestionusuarios.html" class="nav-item">👥 Gestión de Usuarios</a>
+        <a href="control_pedidos.html" class="nav-item" style="border-top: 1px solid #1E293B; margin-top: 10px; padding-top: 14px; color: #94A3B8;">🔙 Volver a Operaciones</a>
+      </nav>
+    </div>
+    <div class="user-profile">
+      <div class="user-name">Andres Luna</div>
+      <div>Gerencia General</div>
+    </div>
+  </aside>
+
+  <main class="main-wrapper">
+    <div class="topbar">
+      <h2>Panel de Control y Auditoría</h2>
+    </div>
+
+    <div class="workspace" style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: start;">
+
+      <!-- COLUMNA IZQUIERDA: AUDITORÍA Y ANULADOS -->
+      <div>
+        <div class="card">
+          <div class="card-header" style="flex-wrap: wrap; gap: 10px;">
+            <span>Últimos Tickets Procesados</span>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" id="btn-exportar-filtrado" class="btn-secondary" style="padding: 7px 12px; font-size: 12px;">📥 Exportar Filtrado</button>
+              <button type="button" id="btn-exportar-excel" class="btn-secondary" style="padding: 7px 12px; font-size: 12px;">📊 Exportar General</button>
+            </div>
+          </div>
+
+          <div class="filtros-auditoria">
+            <div class="input-group">
+              <label for="filtro-fecha-desde" class="input-label">Desde</label>
+              <input type="date" id="filtro-fecha-desde" class="input-field">
+            </div>
+            <div class="input-group">
+              <label for="filtro-fecha-hasta" class="input-label">Hasta</label>
+              <input type="date" id="filtro-fecha-hasta" class="input-field">
+            </div>
+            <div class="input-group">
+              <label for="filtro-turno" class="input-label">Turno</label>
+              <select id="filtro-turno" class="select-field">
+                <option value="">Todos los turnos</option>
+                <option value="Mañana">Mañana</option>
+                <option value="Tarde">Tarde</option>
+                <option value="Noche">Noche</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="filtro-operario" class="input-label">Operario</label>
+              <select id="filtro-operario" class="select-field">
+                <option value="">Todos los operarios</option>
+              </select>
+            </div>
+            <button type="button" id="btn-limpiar-filtros" class="btn-secondary" style="padding: 7px 12px; font-size: 12px;">Limpiar</button>
+          </div>
+
+          <div class="tabla-auditoria-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ticket</th>
+                  <th>Fecha/Hora</th>
+                  <th>Operario</th>
+                  <th>Total</th>
+                  <th>Acción Crítica</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-auditoria-body">
+                <tr>
+                  <td colspan="5" style="text-align: center; color: #64748B; padding: 18px;">Cargando tickets...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-size: 11px; color: var(--color-danger); margin-top: 14px; display: flex; align-items: center; gap: 6px;">
+            ⚠️ Las anulaciones requieren justificación y afectan la caja del operario.
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+          <div class="card-header">
+            <span>🚫 Tickets Anulados</span>
+            <span id="contador-anulados" style="font-size: 12px; color: #DC2626; font-weight: 700;">0 anulados</span>
+          </div>
+          <div id="lista-tickets-anulados" class="anulados-scroll">
+            <div style="font-size: 13px; color: #64748B; text-align: center; padding: 12px;">
+              No hay tickets anulados.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: ACCESOS DIRECTOS -->
+      <div>
+        <div class="card">
+          <div class="card-header">Tarifas Base Rápidas</div>
+
+          <div class="input-row" style="align-items: center;">
+            <label for="input-tarifa-rapida" class="input-label" style="margin-bottom: 0; flex: 1;">Lavado al Peso (x Kg)</label>
+            <div style="display: flex; align-items: center; gap: 6px; width: 100px;">
+              <span style="font-size: 13px; color: #64748B;">S/</span>
+              <input type="number" id="input-tarifa-rapida" class="input-field" value="5.00" min="0" step="0.50" style="text-align: center; padding: 6px;">
+            </div>
+          </div>
+
+          <button type="button" id="btn-actualizar-tarifa-rapida" class="btn-submit" style="background-color: #0F172A; margin-top: 10px;">Actualizar Rápidamente</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span>Operarios Activos</span>
+            <a href="gestionusuarios.html" style="color: var(--color-primary); font-size: 12px; font-weight: 700; text-decoration: none;">Ver Todos</a>
+          </div>
+
+          <div id="lista-operarios-activos">
+            <div style="font-size: 13px; color: #64748B; text-align: center; padding: 12px;">
+              Cargando operarios...
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

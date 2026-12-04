@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaClean OS - Gestión de Tarifas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div>
+      <div class="brand">🧺 AquaClean OS</div>
+      <div class="role-badge">🛡️ Administrador</div>
+      <nav class="nav-list">
+        <a href="admin.html" class="nav-item">📈 Auditoría Global</a>
+        <a href="tarifas.html" class="nav-item active">🛠️ Gestión de Tarifas</a>
+        <a href="gestionusuarios.html" class="nav-item">👥 Gestión de Usuarios</a>
+        <a href="control_pedidos.html" class="nav-item" style="border-top: 1px solid #1E293B; margin-top: 10px; padding-top: 14px; color: #94A3B8;">🔙 Volver a Operaciones</a>
+      </nav>
+    </div>
+    <div class="user-profile">
+      <div class="user-name">Andres Luna</div>
+      <div>Gerencia General</div>
+    </div>
+  </aside>
+
+  <main class="main-wrapper">
+    <div class="topbar">
+      <h2>Catálogo de Tarifas y Servicios</h2>
+      <button type="button" id="btn-guardar-tarifas" class="btn-primary" style="width: auto;">💾 Guardar Todos los Cambios</button>
+    </div>
+
+    <div class="workspace" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+
+      <!-- CATEGORÍA 1: LAVADO GENERAL -->
+      <div class="card" style="margin-bottom: 0;">
+        <div class="card-header">🧺 Servicios por Peso (Kg)</div>
+
+        <div class="price-row">
+          <div class="service-info">
+            <span class="service-name">Lavado y Secado Estándar</span>
+            <span class="service-desc">Ropa de diario, sábanas simples.</span>
+          </div>
+          <div style="display: flex; align-items: center; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; width: 110px; background: #F8FAFC;">
+            <span style="padding: 8px 10px; background: #E2E8F0; color: #475569; font-size: 13px; font-weight: 600; border-right: 1px solid var(--border-color);">S/</span>
+            <input type="number" id="tarifa-lavado-estandar" value="5.00" min="0" step="0.50" style="width: 100%; border: none; padding: 8px; font-size: 14px; font-weight: 700; color: var(--text-main); outline: none; background: transparent; text-align: right;">
+          </div>
+        </div>
+
+        <div class="price-row">
+          <div class="service-info">
+            <span class="service-name">Solo Lavado</span>
+            <span class="service-desc">Sin proceso de secado en máquina.</span>
+          </div>
+          <div style="display: flex; align-items: center; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; width: 110px; background: #F8FAFC;">
+            <span style="padding: 8px 10px; background: #E2E8F0; color: #475569; font-size: 13px; font-weight: 600; border-right: 1px solid var(--border-color);">S/</span>
+            <input type="number" id="tarifa-solo-lavado" value="3.50" min="0" step="0.50" style="width: 100%; border: none; padding: 8px; font-size: 14px; font-weight: 700; color: var(--text-main); outline: none; background: transparent; text-align: right;">
+          </div>
+        </div>
+
+        <div class="price-row">
+          <div class="service-info">
+            <span class="service-name">Ropa de Cama Pesada</span>
+            <span class="service-desc">Frazadas, cobertores, edredones.</span>
+          </div>
+          <div style="display: flex; align-items: center; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; width: 110px; background: #F8FAFC;">
+            <span style="padding: 8px 10px; background: #E2E8F0; color: #475569; font-size: 13px; font-weight: 600; border-right: 1px solid var(--border-color);">S/</span>
+            <input type="number" id="tarifa-ropa-cama" value="8.00" min="0" step="0.50" style="width: 100%; border: none; padding: 8px; font-size: 14px; font-weight: 700; color: var(--text-main); outline: none; background: transparent; text-align: right;">
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: SECO Y ADICIONALES -->
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+
+        <div class="card" style="margin-bottom: 0;">
+          <div class="card-header">👔 Prendas y Lavado al Seco</div>
+
+          <div class="price-row">
+            <div class="service-info">
+              <span class="service-name">Terno Completo</span>
+              <span class="service-desc">Saco y pantalón (Tratamiento delicado).</span>
+            </div>
+            <div style="display: flex; align-items: center; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; width: 110px; background: #F8FAFC;">
+              <span style="padding: 8px 10px; background: #E2E8F0; color: #475569; font-size: 13px; font-weight: 600; border-right: 1px solid var(--border-color);">S/</span>
+              <input type="number" id="tarifa-terno" value="25.00" min="0" step="0.50" style="width: 100%; border: none; padding: 8px; font-size: 14px; font-weight: 700; color: var(--text-main); outline: none; background: transparent; text-align: right;">
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 0;">
+          <div class="card-header">🧴 Adicionales y Productos</div>
+
+          <div class="price-row">
+            <div class="service-info">
+              <span class="service-name">Bolsa Protectora Plástica</span>
+              <span class="service-desc">Unidad grande para entrega.</span>
+            </div>
+            <div style="display: flex; align-items: center; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; width: 110px; background: #F8FAFC;">
+              <span style="padding: 8px 10px; background: #E2E8F0; color: #475569; font-size: 13px; font-weight: 600; border-right: 1px solid var(--border-color);">S/</span>
+              <input type="number" id="tarifa-bolsa" value="1.50" min="0" step="0.50" style="width: 100%; border: none; padding: 8px; font-size: 14px; font-weight: 700; color: var(--text-main); outline: none; background: transparent; text-align: right;">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
